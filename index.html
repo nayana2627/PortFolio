@@ -457,6 +457,319 @@
     background: linear-gradient(90deg, rgba(0,212,255,0.5), transparent);
   }
 
+  /* =================== PROFILE SECTION =================== */
+  #profile {
+    padding-top: 120px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .profile-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .robot-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+  }
+
+  .robot-platform {
+    position: relative;
+    width: 320px;
+    height: 420px;
+    margin: 0 auto;
+  }
+
+  /* Glow ring behind robot */
+  .robot-halo {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 220px;
+    height: 50px;
+    background: radial-gradient(ellipse, rgba(0,255,136,0.3), transparent 70%);
+    border-radius: 50%;
+    animation: haloBreath 3s ease-in-out infinite;
+  }
+
+  @keyframes haloBreath {
+    0%,100% { opacity: 0.5; transform: translateX(-50%) scaleX(1); }
+    50% { opacity: 1; transform: translateX(-50%) scaleX(1.2); }
+  }
+
+  /* SVG Robot */
+  .robot-svg {
+    width: 260px;
+    height: 380px;
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    filter: drop-shadow(0 0 20px rgba(0,255,136,0.3));
+    animation: robotHover 3.5s ease-in-out infinite;
+  }
+
+  @keyframes robotHover {
+    0%,100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-14px); }
+  }
+
+  /* Orbiting dots */
+  .orbit-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border: 1px dashed rgba(0,212,255,0.2);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    animation: spin 10s linear infinite;
+  }
+
+  .orbit-ring:nth-child(1) { width: 300px; height: 300px; }
+  .orbit-ring:nth-child(2) { width: 360px; height: 360px; animation-direction: reverse; animation-duration: 15s; }
+
+  .orbit-dot {
+    position: absolute;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    top: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  @keyframes spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+  /* Speech bubble */
+  .robot-bubble {
+    position: absolute;
+    top: 10px;
+    right: -20px;
+    background: rgba(10,0,25,0.95);
+    border: 1px solid #ff006e;
+    border-radius: 12px 12px 12px 0;
+    padding: 12px 16px;
+    max-width: 180px;
+    font-size: 10px;
+    line-height: 1.6;
+    color: #ff006e;
+    font-family: 'Press Start 2P', monospace;
+    box-shadow: 0 0 20px rgba(255,0,110,0.2);
+    animation: bubblePop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) 2s both;
+  }
+
+  @keyframes bubblePop {
+    from { opacity:0; transform: scale(0.5) translateY(10px); }
+    to { opacity:1; transform: scale(1) translateY(0); }
+  }
+
+  .bubble-cursor {
+    display: inline-block;
+    width: 6px; height: 10px;
+    background: #ff006e;
+    animation: blink 1s step-end infinite;
+    vertical-align: middle;
+    margin-left: 2px;
+  }
+
+  /* Status LED */
+  .status-leds {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+    justify-content: center;
+  }
+
+  .led {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 9px;
+    color: rgba(200,230,255,0.5);
+  }
+
+  .led-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    animation: ledPulse 2s ease-in-out infinite;
+  }
+
+  .led-dot.green { background: var(--neon-green); box-shadow: 0 0 8px var(--neon-green); }
+  .led-dot.blue { background: var(--neon-blue); box-shadow: 0 0 8px var(--neon-blue); animation-delay: 0.5s; }
+  .led-dot.yellow { background: var(--neon-yellow); box-shadow: 0 0 8px var(--neon-yellow); animation-delay: 1s; }
+
+  @keyframes ledPulse {
+    0%,100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  /* Profile info panel */
+  .profile-info {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .profile-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(0,255,136,0.08);
+    border: 1px solid rgba(0,255,136,0.3);
+    padding: 8px 16px;
+    font-size: 10px;
+    color: var(--neon-green);
+    font-family: 'Press Start 2P', monospace;
+    width: fit-content;
+  }
+
+  .badge-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--neon-green);
+    box-shadow: 0 0 10px var(--neon-green);
+    animation: ledPulse 1.5s ease-in-out infinite;
+  }
+
+  .profile-name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(32px, 4vw, 54px);
+    font-weight: 900;
+    line-height: 1.1;
+    color: #fff;
+  }
+
+  .profile-name .highlight {
+    background: linear-gradient(135deg, var(--neon-green), var(--neon-blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .profile-role {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .role-pill {
+    font-size: 10px;
+    padding: 5px 14px;
+    border: 1px solid rgba(0,212,255,0.35);
+    color: var(--neon-blue);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 8px;
+    background: rgba(0,212,255,0.05);
+  }
+
+  .role-pill.pink { border-color: rgba(255,0,110,0.35); color: var(--neon-pink); background: rgba(255,0,110,0.05); }
+  .role-pill.yellow { border-color: rgba(255,204,0,0.35); color: var(--neon-yellow); background: rgba(255,204,0,0.05); }
+
+  .profile-bio {
+    font-size: 13px;
+    color: rgba(200,230,255,0.75);
+    line-height: 2;
+    border-left: 2px solid var(--neon-green);
+    padding-left: 20px;
+  }
+
+  .profile-bio strong { color: var(--neon-green); }
+
+  .profile-stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .mini-stat {
+    background: rgba(5,15,30,0.8);
+    border: 1px solid rgba(0,212,255,0.15);
+    padding: 16px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+
+  .mini-stat:hover {
+    border-color: var(--neon-blue);
+    transform: translateY(-3px);
+  }
+
+  .mini-stat::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--neon-green), var(--neon-blue));
+  }
+
+  .mini-stat-num {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--neon-green);
+    text-shadow: 0 0 15px var(--neon-green);
+  }
+
+  .mini-stat-label {
+    font-size: 9px;
+    color: rgba(200,230,255,0.45);
+    letter-spacing: 1px;
+    margin-top: 4px;
+    text-transform: uppercase;
+  }
+
+  .profile-cta-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  /* SPEC TABLE */
+  .spec-table {
+    background: rgba(0,5,15,0.7);
+    border: 1px solid rgba(0,212,255,0.2);
+    padding: 20px 24px;
+    font-size: 11px;
+  }
+
+  .spec-row {
+    display: flex;
+    gap: 16px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(0,212,255,0.07);
+    align-items: center;
+  }
+
+  .spec-row:last-child { border-bottom: none; }
+
+  .spec-key {
+    color: rgba(200,230,255,0.4);
+    width: 120px;
+    flex-shrink: 0;
+    font-size: 10px;
+  }
+
+  .spec-val { color: var(--neon-blue); }
+  .spec-val.green { color: var(--neon-green); }
+  .spec-val.pink { color: var(--neon-pink); }
+  .spec-val.yellow { color: var(--neon-yellow); }
+
+  @media(max-width: 900px) {
+    .profile-grid { grid-template-columns: 1fr; }
+    .robot-platform { width: 260px; height: 340px; }
+    .robot-svg { width: 200px; height: 300px; }
+  }
+
   /* =================== SKILLS SECTION =================== */
   #skills { padding-top: 120px; }
 
@@ -820,6 +1133,7 @@
   @media(max-width: 768px) {
     .stats-grid { grid-template-columns: repeat(2, 1fr); }
     .projects-grid { grid-template-columns: 1fr; }
+    .profile-stats-row { grid-template-columns: repeat(3, 1fr); }
   }
 
   .stat-card {
@@ -890,8 +1204,6 @@
     background: conic-gradient(from 0deg, transparent, rgba(0,212,255,0.05), transparent, rgba(0,255,136,0.05), transparent);
     animation: spin 12s linear infinite;
   }
-
-  @keyframes spin { to { transform: rotate(360deg); } }
 
   .contact-inner {
     position: relative;
@@ -1019,26 +1331,6 @@
     100% { transform: translate(1px, -2px); }
   }
 
-  /* NEON DIVIDERS */
-  .neon-divider {
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--neon-blue), transparent);
-    margin: 20px 0;
-    position: relative;
-  }
-
-  .neon-divider::before {
-    content: '◆';
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    color: var(--neon-blue);
-    background: var(--dark);
-    padding: 0 10px;
-    font-size: 10px;
-  }
-
   /* ABOUT SECTION */
   #about {
     padding-top: 120px;
@@ -1117,20 +1409,48 @@
     to { transform: translate(-50%, -50%) scale(3); opacity: 0; }
   }
 
-  /* LOADING SKELETON PLACEHOLDER */
-  .iframe-placeholder {
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(135deg, #050f1e, #0a1a30);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    gap: 12px;
+  /* Robot eye animation */
+  @keyframes eyeBlink {
+    0%, 92%, 100% { transform: scaleY(1); }
+    95%, 98% { transform: scaleY(0.05); }
   }
 
-  .iframe-placeholder-icon { font-size: 36px; }
-  .iframe-placeholder-text { font-size: 10px; color: rgba(200,230,255,0.4); letter-spacing: 2px; }
+  @keyframes eyeGlow {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(1.8) drop-shadow(0 0 6px #00ff88); }
+  }
+
+  .robot-eye-l, .robot-eye-r {
+    animation: eyeBlink 4s ease-in-out infinite, eyeGlow 2s ease-in-out infinite;
+  }
+  .robot-eye-r { animation-delay: 0.1s, 0.5s; }
+
+  @keyframes antennaBeep {
+    0%, 80%, 100% { opacity: 1; r: 4; }
+    85%, 95% { opacity: 0.2; r: 6; }
+  }
+
+  .antenna-light { animation: antennaBeep 2.5s ease-in-out infinite; }
+
+  @keyframes chestPulse {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; filter: drop-shadow(0 0 8px #00d4ff); }
+  }
+
+  .chest-core { animation: chestPulse 2s ease-in-out infinite; }
+
+  @keyframes armSwing {
+    0%, 100% { transform: rotate(-5deg); transform-origin: top center; }
+    50% { transform: rotate(5deg); transform-origin: top center; }
+  }
+
+  .robot-arm-l { animation: armSwing 3s ease-in-out infinite; transform-origin: 70px 170px; }
+  .robot-arm-r { animation: armSwing 3s ease-in-out infinite reverse; transform-origin: 190px 170px; }
+
+  @keyframes legBob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(4px); }
+  }
 </style>
 </head>
 <body>
@@ -1162,6 +1482,7 @@
   <div class="hud-brand">DEV.QUEST</div>
   <div class="hud-nav">
     <button class="nav-btn" onclick="scrollTo('#hero')">Home</button>
+    <button class="nav-btn" onclick="scrollTo('#profile')">Profile</button>
     <button class="nav-btn" onclick="scrollTo('#about')">About</button>
     <button class="nav-btn" onclick="scrollTo('#skills')">Skills</button>
     <button class="nav-btn" onclick="scrollTo('#projects')">Projects</button>
@@ -1189,7 +1510,6 @@
 
   <!-- HERO -->
   <section id="hero">
-    <!-- Floating stats -->
     <div class="float-card">
       <div class="float-tag">⚡ STATUS</div>
       <div class="float-val">AVAILABLE</div>
@@ -1218,13 +1538,362 @@
       From React to React Native, Next.js to Node — I ship products that users love.
     </p>
     <div class="hero-btns">
-      <button class="btn-primary" onclick="scrollTo('#projects')">▶ VIEW PROJECTS</button>
+      <button class="btn-primary" onclick="scrollTo('#profile')">▶ MEET THE DEV</button>
       <button class="btn-secondary" onclick="scrollTo('#terminal')">$ OPEN TERMINAL</button>
     </div>
 
     <div class="scroll-hint">
       <span>SCROLL</span>
       <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- =================== PROFILE SECTION =================== -->
+  <section id="profile">
+    <div class="section-header">
+      <span class="section-num">00</span>
+      <h2 class="section-title">Player Profile</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="profile-grid">
+
+      <!-- ROBOT COLUMN -->
+      <div class="robot-stage">
+        <div class="robot-platform">
+          <!-- Orbiting rings -->
+          <div class="orbit-ring">
+            <div class="orbit-dot" style="background:#ff006e; box-shadow:0 0 8px #ff006e;"></div>
+          </div>
+          <div class="orbit-ring">
+            <div class="orbit-dot" style="background:#bf00ff; box-shadow:0 0 8px #bf00ff;"></div>
+          </div>
+
+          <!-- Halo glow -->
+          <div class="robot-halo" style="background:radial-gradient(ellipse,rgba(255,0,110,0.25),transparent 70%);"></div>
+
+          <!-- GIRL ROBOT SVG -->
+          <svg class="robot-svg" viewBox="0 0 260 390" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#12082a;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#08041a;stop-opacity:1" />
+              </linearGradient>
+              <linearGradient id="pinkGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style="stop-color:#ff006e;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#bf00ff;stop-opacity:1" />
+              </linearGradient>
+              <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style="stop-color:#bf00ff;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#ff006e;stop-opacity:1" />
+              </linearGradient>
+              <linearGradient id="glassGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" style="stop-color:rgba(255,255,255,0.18);stop-opacity:1" />
+                <stop offset="100%" style="stop-color:rgba(255,255,255,0);stop-opacity:1" />
+              </linearGradient>
+              <linearGradient id="hairGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#2a0050;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#1a0035;stop-opacity:1" />
+              </linearGradient>
+              <filter id="pinkGlow">
+                <feGaussianBlur stdDeviation="3" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+              <filter id="softGlow">
+                <feGaussianBlur stdDeviation="2" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+
+            <!-- ===== HAIR BUNS (behind head) ===== -->
+            <!-- Left bun -->
+            <circle cx="76" cy="44" r="22" fill="url(#hairGrad)" stroke="#bf00ff" stroke-width="1.5" opacity="0.95"/>
+            <circle cx="76" cy="44" r="14" fill="url(#glassGrad)" opacity="0.2"/>
+            <!-- Left bun star accessory -->
+            <polygon points="76,28 78,36 86,36 80,41 82,49 76,44 70,49 72,41 66,36 74,36" fill="#ff006e" opacity="0.9" filter="url(#softGlow)"/>
+            <!-- Right bun -->
+            <circle cx="184" cy="44" r="22" fill="url(#hairGrad)" stroke="#bf00ff" stroke-width="1.5" opacity="0.95"/>
+            <circle cx="184" cy="44" r="14" fill="url(#glassGrad)" opacity="0.2"/>
+            <!-- Right bun star accessory -->
+            <polygon points="184,28 186,36 194,36 188,41 190,49 184,44 178,49 180,41 174,36 182,36" fill="#bf00ff" opacity="0.9" filter="url(#softGlow)"/>
+
+            <!-- ===== ANTENNA (cute heart top) ===== -->
+            <line x1="130" y1="26" x2="130" y2="8" stroke="#ff006e" stroke-width="2" opacity="0.7"/>
+            <!-- Heart at top of antenna -->
+            <path class="antenna-light" d="M130,2 C130,2 127,-2 123,0 C119,2 119,7 123,10 L130,17 L137,10 C141,7 141,2 137,0 C133,-2 130,2 130,2 Z" fill="#ff006e" filter="url(#softGlow)" opacity="0.95"/>
+            <!-- Sparkle dots near antenna -->
+            <circle cx="118" cy="10" r="2" fill="#ffcc00" opacity="0.7"/>
+            <circle cx="142" cy="12" r="1.5" fill="#bf00ff" opacity="0.8"/>
+            <circle cx="114" cy="18" r="1.5" fill="#ff006e" opacity="0.6"/>
+            <circle cx="146" cy="6" r="2" fill="#00d4ff" opacity="0.6"/>
+
+            <!-- ===== HEAD ===== -->
+            <rect x="76" y="26" width="108" height="94" rx="22" fill="url(#bodyGrad)" stroke="url(#pinkGrad)" stroke-width="1.8" filter="url(#pinkGlow)"/>
+            <!-- Head glass shine -->
+            <rect x="82" y="30" width="96" height="42" rx="16" fill="url(#glassGrad)" opacity="0.35"/>
+            <!-- Ear studs / round ear panels -->
+            <circle cx="76" cy="70" r="9" fill="#0d0520" stroke="#ff006e" stroke-width="1.2"/>
+            <circle cx="76" cy="70" r="5" fill="#ff006e" opacity="0.5" filter="url(#softGlow)"/>
+            <circle cx="184" cy="70" r="9" fill="#0d0520" stroke="#ff006e" stroke-width="1.2"/>
+            <circle cx="184" cy="70" r="5" fill="#bf00ff" opacity="0.5" filter="url(#softGlow)"/>
+
+            <!-- ===== EYES ===== -->
+            <!-- Left eye socket — rounded oval -->
+            <ellipse cx="107" cy="62" rx="20" ry="15" fill="#06011a" stroke="#ff006e" stroke-width="1" opacity="0.9"/>
+            <!-- Right eye socket -->
+            <ellipse cx="153" cy="62" rx="20" ry="15" fill="#06011a" stroke="#ff006e" stroke-width="1" opacity="0.9"/>
+            <!-- Left eye iris — glowing pink -->
+            <ellipse class="robot-eye-l" cx="107" cy="62" rx="15" ry="11" fill="url(#pinkGrad)" opacity="0.9" filter="url(#softGlow)"/>
+            <!-- Right eye iris -->
+            <ellipse class="robot-eye-r" cx="153" cy="62" rx="15" ry="11" fill="url(#pinkGrad)" opacity="0.9" filter="url(#softGlow)"/>
+            <!-- Eye highlight sparkles -->
+            <circle cx="101" cy="57" r="3.5" fill="white" opacity="0.7"/>
+            <circle cx="99" cy="55" r="1.5" fill="white" opacity="0.5"/>
+            <circle cx="147" cy="57" r="3.5" fill="white" opacity="0.7"/>
+            <circle cx="145" cy="55" r="1.5" fill="white" opacity="0.5"/>
+            <!-- Pupils -->
+            <circle cx="107" cy="63" r="5" fill="#1a0030" opacity="0.8"/>
+            <circle cx="153" cy="63" r="5" fill="#1a0030" opacity="0.8"/>
+
+            <!-- ===== LASHES (left eye) ===== -->
+            <line x1="91" y1="51" x2="88" y2="46" stroke="#ff006e" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="97" y1="48" x2="95" y2="43" stroke="#ff006e" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="103" y1="47" x2="102" y2="41" stroke="#ff006e" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="109" y1="47" x2="109" y2="41" stroke="#ff006e" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="115" y1="48" x2="116" y2="42" stroke="#ff006e" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="121" y1="51" x2="124" y2="47" stroke="#ff006e" stroke-width="1.5" stroke-linecap="round"/>
+            <!-- ===== LASHES (right eye) ===== -->
+            <line x1="137" y1="51" x2="134" y2="46" stroke="#ff006e" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="143" y1="48" x2="141" y2="43" stroke="#ff006e" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="149" y1="47" x2="148" y2="41" stroke="#ff006e" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="155" y1="47" x2="155" y2="41" stroke="#ff006e" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="161" y1="48" x2="162" y2="42" stroke="#ff006e" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="167" y1="51" x2="170" y2="47" stroke="#ff006e" stroke-width="1.5" stroke-linecap="round"/>
+
+            <!-- ===== BLUSH CHEEKS ===== -->
+            <ellipse cx="90" cy="84" rx="10" ry="5" fill="#ff006e" opacity="0.18"/>
+            <ellipse cx="170" cy="84" rx="10" ry="5" fill="#ff006e" opacity="0.18"/>
+
+            <!-- ===== MOUTH — cute smile arc ===== -->
+            <path d="M108,98 Q130,112 152,98" fill="none" stroke="url(#pinkGrad)" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- little sparkle on mouth -->
+            <circle cx="108" cy="98" r="2" fill="#ff006e" opacity="0.7"/>
+            <circle cx="152" cy="98" r="2" fill="#bf00ff" opacity="0.7"/>
+            <circle cx="130" cy="108" r="2" fill="#ff006e" opacity="0.5"/>
+
+            <!-- ===== NECK ===== -->
+            <rect x="114" y="118" width="32" height="18" rx="6" fill="url(#bodyGrad)" stroke="rgba(191,0,255,0.4)" stroke-width="1"/>
+            <rect x="120" y="122" width="20" height="4" rx="2" fill="#bf00ff" opacity="0.25"/>
+            <rect x="120" y="129" width="20" height="4" rx="2" fill="#bf00ff" opacity="0.25"/>
+
+            <!-- ===== TORSO — slightly hourglass shape via path ===== -->
+            <path d="M68,135 Q62,165 68,240 L192,240 Q198,165 192,135 Z" fill="url(#bodyGrad)" stroke="url(#pinkGrad)" stroke-width="1.5"/>
+            <!-- Torso shine -->
+            <path d="M74,138 Q70,160 74,190 L92,190 Q86,160 88,138 Z" fill="url(#glassGrad)" opacity="0.2"/>
+
+            <!-- ===== CHEST HEART PANEL ===== -->
+            <rect x="90" y="150" width="80" height="58" rx="10" fill="#080118" stroke="rgba(255,0,110,0.4)" stroke-width="1"/>
+            <!-- Heart core -->
+            <path class="chest-core" d="M130,158 C130,158 125,152 119,155 C113,158 113,165 119,170 L130,182 L141,170 C147,165 147,158 141,155 C135,152 130,158 130,158 Z" fill="url(#pinkGrad)" opacity="0.85" filter="url(#softGlow)"/>
+            <!-- Inner heart glow -->
+            <path class="chest-core" d="M130,163 C130,163 127,160 124,161 C121,163 121,167 124,169 L130,175 L136,169 C139,167 139,163 136,161 C133,160 130,163 130,163 Z" fill="white" opacity="0.25"/>
+            <!-- Mini gauges below heart -->
+            <rect x="94" y="192" width="26" height="7" rx="3" fill="#06011a"/>
+            <rect x="94" y="192" width="20" height="7" rx="3" fill="#ff006e" opacity="0.7"/>
+            <rect x="126" y="192" width="26" height="7" rx="3" fill="#06011a"/>
+            <rect x="126" y="192" width="18" height="7" rx="3" fill="#bf00ff" opacity="0.7"/>
+            <rect x="94" y="203" width="58" height="3" rx="1.5" fill="#06011a"/>
+            <rect x="94" y="203" width="44" height="3" rx="1.5" fill="url(#pinkGrad)" opacity="0.8"/>
+
+            <!-- Side decoration — star sparkles on torso -->
+            <text x="64" y="175" font-size="11" fill="#ff006e" opacity="0.6">✦</text>
+            <text x="185" y="178" font-size="9" fill="#bf00ff" opacity="0.6">✦</text>
+            <text x="66" y="200" font-size="7" fill="#ffcc00" opacity="0.5">✦</text>
+
+            <!-- ===== LEFT ARM (slimmer, rounded) ===== -->
+            <g class="robot-arm-l">
+              <rect x="32" y="137" width="32" height="85" rx="14" fill="url(#bodyGrad)" stroke="url(#pinkGrad)" stroke-width="1.2"/>
+              <rect x="36" y="142" width="24" height="28" rx="8" fill="url(#glassGrad)" opacity="0.25"/>
+              <!-- Shoulder joint -->
+              <circle cx="48" cy="137" r="10" fill="#0d0220" stroke="#ff006e" stroke-width="1.2"/>
+              <circle cx="48" cy="137" r="5" fill="#ff006e" opacity="0.4" filter="url(#softGlow)"/>
+              <!-- Arm panel -->
+              <rect x="35" y="160" width="26" height="16" rx="5" fill="#080118" stroke="rgba(255,0,110,0.3)" stroke-width="1"/>
+              <circle cx="42" cy="168" r="3" fill="#ff006e" opacity="0.8"/>
+              <circle cx="50" cy="168" r="3" fill="#bf00ff" opacity="0.7"/>
+              <circle cx="58" cy="168" r="3" fill="#ffcc00" opacity="0.6"/>
+              <!-- Arm stripe -->
+              <rect x="35" y="200" width="26" height="2.5" rx="1" fill="#ff006e" opacity="0.3"/>
+              <rect x="35" y="206" width="26" height="2.5" rx="1" fill="#bf00ff" opacity="0.3"/>
+              <!-- HAND LEFT — rounded cute -->
+              <ellipse cx="48" cy="232" rx="18" ry="14" fill="url(#bodyGrad)" stroke="url(#pinkGrad)" stroke-width="1"/>
+              <!-- Fingers -->
+              <rect x="32" y="244" width="8" height="14" rx="4" fill="#0d0220" stroke="#ff006e" stroke-width="1"/>
+              <rect x="42" y="244" width="8" height="18" rx="4" fill="#0d0220" stroke="#ff006e" stroke-width="1"/>
+              <rect x="52" y="244" width="8" height="16" rx="4" fill="#0d0220" stroke="#ff006e" stroke-width="1"/>
+              <rect x="62" y="244" width="6" height="12" rx="3" fill="#0d0220" stroke="#bf00ff" stroke-width="1"/>
+              <!-- Nail polish dots on fingers -->
+              <rect x="32" y="244" width="8" height="4" rx="2" fill="#ff006e" opacity="0.7"/>
+              <rect x="42" y="244" width="8" height="4" rx="2" fill="#ff006e" opacity="0.7"/>
+              <rect x="52" y="244" width="8" height="4" rx="2" fill="#bf00ff" opacity="0.7"/>
+              <rect x="62" y="244" width="6" height="4" rx="2" fill="#bf00ff" opacity="0.7"/>
+            </g>
+
+            <!-- ===== RIGHT ARM ===== -->
+            <g class="robot-arm-r">
+              <rect x="196" y="137" width="32" height="85" rx="14" fill="url(#bodyGrad)" stroke="url(#pinkGrad)" stroke-width="1.2"/>
+              <rect x="200" y="142" width="24" height="28" rx="8" fill="url(#glassGrad)" opacity="0.25"/>
+              <circle cx="212" cy="137" r="10" fill="#0d0220" stroke="#bf00ff" stroke-width="1.2"/>
+              <circle cx="212" cy="137" r="5" fill="#bf00ff" opacity="0.4" filter="url(#softGlow)"/>
+              <rect x="199" y="160" width="26" height="16" rx="5" fill="#080118" stroke="rgba(191,0,255,0.3)" stroke-width="1"/>
+              <circle cx="206" cy="168" r="3" fill="#ff006e" opacity="0.8"/>
+              <circle cx="214" cy="168" r="3" fill="#bf00ff" opacity="0.7"/>
+              <circle cx="222" cy="168" r="3" fill="#ffcc00" opacity="0.6"/>
+              <rect x="199" y="200" width="26" height="2.5" rx="1" fill="#bf00ff" opacity="0.3"/>
+              <rect x="199" y="206" width="26" height="2.5" rx="1" fill="#ff006e" opacity="0.3"/>
+              <!-- HAND RIGHT -->
+              <ellipse cx="212" cy="232" rx="18" ry="14" fill="url(#bodyGrad)" stroke="url(#pinkGrad)" stroke-width="1"/>
+              <rect x="190" y="244" width="6" height="12" rx="3" fill="#0d0220" stroke="#bf00ff" stroke-width="1"/>
+              <rect x="198" y="244" width="8" height="16" rx="4" fill="#0d0220" stroke="#ff006e" stroke-width="1"/>
+              <rect x="208" y="244" width="8" height="18" rx="4" fill="#0d0220" stroke="#ff006e" stroke-width="1"/>
+              <rect x="218" y="244" width="8" height="14" rx="4" fill="#0d0220" stroke="#ff006e" stroke-width="1"/>
+              <rect x="190" y="244" width="6" height="4" rx="2" fill="#bf00ff" opacity="0.7"/>
+              <rect x="198" y="244" width="8" height="4" rx="2" fill="#ff006e" opacity="0.7"/>
+              <rect x="208" y="244" width="8" height="4" rx="2" fill="#ff006e" opacity="0.7"/>
+              <rect x="218" y="244" width="8" height="4" rx="2" fill="#bf00ff" opacity="0.7"/>
+            </g>
+
+            <!-- ===== SKIRT / LOWER BODY ===== -->
+            <!-- Belt -->
+            <rect x="76" y="238" width="108" height="16" rx="6" fill="#0d0220" stroke="url(#pinkGrad)" stroke-width="1.5"/>
+            <!-- Belt buckle heart -->
+            <path d="M130,241 C130,241 127,238 124,240 C121,242 121,246 124,248 L130,252 L136,248 C139,246 139,242 136,240 C133,238 130,241 130,241 Z" fill="#ff006e" opacity="0.9" filter="url(#softGlow)"/>
+
+            <!-- Skirt flare -->
+            <path d="M76,252 Q60,270 68,310 L192,310 Q200,270 184,252 Z" fill="url(#bodyGrad)" stroke="url(#pinkGrad)" stroke-width="1.2"/>
+            <!-- Skirt shine -->
+            <path d="M80,255 Q66,272 72,300 L92,300 Q84,272 90,255 Z" fill="url(#glassGrad)" opacity="0.2"/>
+            <!-- Skirt decorative line -->
+            <path d="M76,278 Q130,290 184,278" fill="none" stroke="url(#pinkGrad)" stroke-width="1" opacity="0.5" stroke-dasharray="4,4"/>
+            <!-- Skirt sparkle dots -->
+            <circle cx="98" cy="285" r="2" fill="#ff006e" opacity="0.5"/>
+            <circle cx="130" cy="292" r="2.5" fill="#bf00ff" opacity="0.6"/>
+            <circle cx="162" cy="285" r="2" fill="#ff006e" opacity="0.5"/>
+            <circle cx="114" cy="275" r="1.5" fill="#ffcc00" opacity="0.5"/>
+            <circle cx="146" cy="275" r="1.5" fill="#ffcc00" opacity="0.5"/>
+
+            <!-- ===== LEGS ===== -->
+            <!-- Left leg -->
+            <rect x="88" y="308" width="34" height="55" rx="10" fill="url(#bodyGrad)" stroke="#bf00ff" stroke-width="1"/>
+            <rect x="92" y="312" width="26" height="22" rx="6" fill="url(#glassGrad)" opacity="0.2"/>
+            <!-- Left boot -->
+            <rect x="82" y="356" width="46" height="24" rx="10" fill="url(#hairGrad)" stroke="#ff006e" stroke-width="1.2"/>
+            <!-- Boot star -->
+            <polygon points="105,361 106.5,366 112,366 107.5,369 109,374 105,371 101,374 102.5,369 98,366 103.5,366" fill="#ff006e" opacity="0.7" transform="scale(0.7) translate(45,148)"/>
+            <circle cx="105" cy="368" r="3" fill="#ff006e" opacity="0.6"/>
+
+            <!-- Right leg -->
+            <rect x="138" y="308" width="34" height="55" rx="10" fill="url(#bodyGrad)" stroke="#bf00ff" stroke-width="1"/>
+            <rect x="142" y="312" width="26" height="22" rx="6" fill="url(#glassGrad)" opacity="0.2"/>
+            <!-- Right boot -->
+            <rect x="132" y="356" width="46" height="24" rx="10" fill="url(#hairGrad)" stroke="#bf00ff" stroke-width="1.2"/>
+            <circle cx="155" cy="368" r="3" fill="#bf00ff" opacity="0.6"/>
+
+            <!-- Ground glow -->
+            <ellipse cx="130" cy="382" rx="75" ry="6" fill="rgba(255,0,110,0.08)"/>
+
+            <!-- Floating sparkles around figure -->
+            <text x="46" y="120" font-size="12" fill="#ff006e" opacity="0.5">✦</text>
+            <text x="200" y="115" font-size="10" fill="#bf00ff" opacity="0.5">✦</text>
+            <text x="38" y="230" font-size="8" fill="#ffcc00" opacity="0.4">✦</text>
+            <text x="210" y="235" font-size="9" fill="#ff006e" opacity="0.4">✦</text>
+          </svg>
+
+          <!-- Speech Bubble -->
+          <div class="robot-bubble">
+            <span id="bubble-text">HELLO, WORLD! ♥</span><span class="bubble-cursor"></span>
+          </div>
+        </div>
+
+        <!-- Status LEDs -->
+        <div class="status-leds">
+          <div class="led"><div class="led-dot" style="background:#ff006e;box-shadow:0 0 8px #ff006e;"></div>ONLINE</div>
+          <div class="led"><div class="led-dot" style="background:#bf00ff;box-shadow:0 0 8px #bf00ff;"></div>CODING</div>
+          <div class="led"><div class="led-dot yellow"></div>AVAILABLE</div>
+        </div>
+      </div>
+
+      <!-- INFO COLUMN -->
+      <div class="profile-info">
+        <div class="profile-badge">
+          <div class="badge-dot"></div>
+          UNIT ID: DEV-001 // ACTIVE
+        </div>
+
+        <div class="profile-name">
+          YOUR<br>
+          <span class="highlight">NAME</span>
+        </div>
+
+        <div class="profile-role">
+          <span class="role-pill">Full-Stack Dev</span>
+          <span class="role-pill pink">Mobile Engineer</span>
+          <span class="role-pill yellow">UI Craftsman</span>
+        </div>
+
+        <p class="profile-bio">
+          I'm a <strong>full-stack developer</strong> who builds pixel-perfect digital experiences across web and mobile. Powered by React, driven by curiosity, and fueled by the obsession of shipping products that <strong>actually delight users</strong>.<br><br>
+          Based in India 🇮🇳 — crafting interfaces for the global web.
+        </p>
+
+        <div class="profile-stats-row">
+          <div class="mini-stat">
+            <div class="mini-stat-num">6+</div>
+            <div class="mini-stat-label">Years XP</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-num">20+</div>
+            <div class="mini-stat-label">Apps Shipped</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-num">2</div>
+            <div class="mini-stat-label">Platforms</div>
+          </div>
+        </div>
+
+        <!-- SPEC TABLE -->
+        <div class="spec-table">
+          <div class="spec-row">
+            <span class="spec-key">// class</span>
+            <span class="spec-val green">Full Stack Developer</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">// primary</span>
+            <span class="spec-val">React · Next.js · TypeScript</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">// secondary</span>
+            <span class="spec-val">React Native · Expo · Node.js</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">// location</span>
+            <span class="spec-val yellow">India 🇮🇳 · Remote-ready 🌐</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">// status</span>
+            <span class="spec-val green">available_for_hire ✓</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">// mode</span>
+            <span class="spec-val pink">build · ship · iterate</span>
+          </div>
+        </div>
+
+        <div class="profile-cta-row">
+          <button class="btn-primary" onclick="scrollTo('#projects')">▶ SEE MY WORK</button>
+          <button class="btn-secondary" onclick="scrollTo('#contact')">✉ HIRE ME</button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1357,7 +2026,6 @@
     </div>
     <div class="projects-grid">
 
-      <!-- NILGIRISCAPES -->
       <div class="project-card featured">
         <div class="project-preview-wrap">
           <div class="iframe-overlay"></div>
@@ -1374,8 +2042,7 @@
           <div class="project-name">Nilgiriscapes</div>
           <div class="project-desc">
             A stunning digital archive celebrating the Nilgiri mountains. Rich theming system,
-            immersive photography presentation, and smooth multi-theme navigation. Built to feel
-            like an editorial experience rather than a typical website.
+            immersive photography presentation, and smooth multi-theme navigation.
           </div>
           <div class="project-footer" style="flex-direction:column; align-items:flex-start; gap:12px;">
             <div class="project-stack">
@@ -1384,14 +2051,11 @@
               <span class="stack-tag">CSS Themes</span>
               <span class="stack-tag">Vercel</span>
             </div>
-            <a href="https://newreposcapes.vercel.app/#themes" target="_blank" class="project-link">
-              ↗ LAUNCH APP
-            </a>
+            <a href="https://newreposcapes.vercel.app/#themes" target="_blank" class="project-link">↗ LAUNCH APP</a>
           </div>
         </div>
       </div>
 
-      <!-- EDU-ANIMATE -->
       <div class="project-card">
         <div class="project-preview-wrap">
           <div class="iframe-overlay"></div>
@@ -1407,9 +2071,7 @@
           <div class="project-label">🦎 WILDLIFE EDUCATION</div>
           <div class="project-name">Edu-Animate</div>
           <div class="project-desc">
-            Interactive wildlife education app with frame-by-frame character animations,
-            exploration-based learning, and rich biodiversity content. Users discover
-            creatures through an animated walk-through world.
+            Interactive wildlife education app with frame-by-frame character animations and rich biodiversity content.
           </div>
           <div class="project-footer">
             <div class="project-stack">
@@ -1417,14 +2079,11 @@
               <span class="stack-tag">Animation</span>
               <span class="stack-tag">Mobile-first</span>
             </div>
-            <a href="https://next-wwf-1.vercel.app/" target="_blank" class="project-link">
-              ↗ LAUNCH
-            </a>
+            <a href="https://next-wwf-1.vercel.app/" target="_blank" class="project-link">↗ LAUNCH</a>
           </div>
         </div>
       </div>
 
-      <!-- MOBILE APP CARD -->
       <div class="project-card">
         <div class="project-preview-wrap" style="display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#050f1e,#0a0530);">
           <div style="text-align:center;padding:20px;">
@@ -1437,9 +2096,7 @@
           <div class="project-label">📱 MOBILE APP</div>
           <div class="project-name">Full-Stack Mobile</div>
           <div class="project-desc">
-            End-to-end mobile applications built with React Native &amp; Expo.
-            Real-time data, offline capabilities, native device APIs, and beautiful
-            animations that feel native on both iOS and Android.
+            End-to-end mobile applications built with React Native &amp; Expo. Real-time data, offline capabilities, native device APIs.
           </div>
           <div class="project-footer">
             <div class="project-stack">
@@ -1447,9 +2104,7 @@
               <span class="stack-tag">Expo</span>
               <span class="stack-tag">iOS/Android</span>
             </div>
-            <button class="project-link" onclick="showAch('Mobile Master','Discovered the mobile lab!')">
-              ◉ EXPLORE
-            </button>
+            <button class="project-link" onclick="showAch('Mobile Master','Discovered the mobile lab!')">◉ EXPLORE</button>
           </div>
         </div>
       </div>
@@ -1561,7 +2216,6 @@ document.addEventListener('mousemove', e => {
   requestAnimationFrame(animateCursor);
 })();
 
-// Click ripple
 document.addEventListener('click', e => {
   const r = document.createElement('div');
   r.className = 'ripple';
@@ -1609,7 +2263,6 @@ function drawParticles() {
     ctx.fillStyle = p.color + Math.round(p.alpha * 255).toString(16).padStart(2,'0');
     ctx.fill();
   });
-  // Draw connections
   particles.forEach((a, i) => {
     particles.slice(i+1).forEach(b => {
       const d = Math.hypot(a.x-b.x, a.y-b.y);
@@ -1655,9 +2308,7 @@ bootLines.forEach((line, i) => {
   }, line.delay);
 });
 
-setTimeout(() => {
-  pressStart.style.display = 'block';
-}, 1800);
+setTimeout(() => { pressStart.style.display = 'block'; }, 1800);
 
 let started = false;
 function startPortfolio() {
@@ -1673,15 +2324,14 @@ function startPortfolio() {
 
 document.addEventListener('keydown', startPortfolio);
 document.addEventListener('click', startPortfolio);
-setTimeout(startPortfolio, 3000); // auto-start after 3s
+setTimeout(startPortfolio, 3000);
 
 // ===== SCROLL =====
 function scrollTo(selector) {
   document.querySelector(selector)?.scrollIntoView({ behavior: 'smooth' });
 }
 
-// Intersection Observer for sections
-const sectionNames = { hero:'HERO', about:'ABOUT', skills:'SKILLS', projects:'PROJECTS', terminal:'TERMINAL', stats:'STATS', contact:'CONTACT' };
+const sectionNames = { hero:'HERO', profile:'PROFILE', about:'ABOUT', skills:'SKILLS', projects:'PROJECTS', terminal:'TERMINAL', stats:'STATS', contact:'CONTACT' };
 let exp = 0;
 
 const observer = new IntersectionObserver(entries => {
@@ -1694,13 +2344,11 @@ const observer = new IntersectionObserver(entries => {
       document.getElementById('hud-exp').textContent = exp;
       document.getElementById('hud-lvl').textContent = Math.floor(exp/300) + 1;
 
-      // Animate skill bars
       entry.target.querySelectorAll('.skill-fill, .xp-fill').forEach(el => {
         const w = el.dataset.width || '80';
         setTimeout(() => { el.style.width = w + '%'; }, 300);
       });
 
-      // Animate stat numbers
       entry.target.querySelectorAll('.stat-number[data-target]').forEach(el => {
         const target = parseInt(el.dataset.target);
         let current = 0;
@@ -1726,14 +2374,45 @@ function showAch(title, desc) {
   setTimeout(() => achEl.classList.remove('show'), 3500);
 }
 
-// Achievement triggers
 let achFlags = {};
 document.addEventListener('scroll', () => {
   const y = window.scrollY;
   if (y > 400 && !achFlags.scroll) { achFlags.scroll = true; showAch('Explorer!', 'You started scrolling'); }
-  if (y > 1200 && !achFlags.skills) { achFlags.skills = true; showAch('Skill Checked!', 'You found the skill tree'); }
-  if (y > 2400 && !achFlags.projects) { achFlags.projects = true; showAch('Mission Found!', 'You discovered deployed projects'); }
+  if (y > 900 && !achFlags.profile) { achFlags.profile = true; showAch('Unit Identified!', 'You met the robot dev'); }
+  if (y > 1800 && !achFlags.skills) { achFlags.skills = true; showAch('Skill Checked!', 'You found the skill tree'); }
+  if (y > 3000 && !achFlags.projects) { achFlags.projects = true; showAch('Mission Found!', 'You discovered deployed projects'); }
 });
+
+// ===== ROBOT BUBBLE TYPEWRITER =====
+const bubblePhrases = [
+  'HELLO, WORLD! ♥',
+  'LET\'S BUILD IT! ✦',
+  'GIRL WHO CODES ⚡',
+  'npm run magic ✨',
+  'BUGS? I EAT THOSE.',
+  'FULL STACK QUEEN 👑',
+  'AVAILABLE 4 HIRE ♡',
+  'SHIPPING GREATNESS',
+];
+let bubbleIdx = 0;
+const bubbleEl = document.getElementById('bubble-text');
+
+function typeBubble(text, cb) {
+  bubbleEl.textContent = '';
+  let i = 0;
+  const iv = setInterval(() => {
+    bubbleEl.textContent += text[i];
+    i++;
+    if (i >= text.length) { clearInterval(iv); setTimeout(cb, 2000); }
+  }, 80);
+}
+
+function nextBubble() {
+  bubbleIdx = (bubbleIdx + 1) % bubblePhrases.length;
+  typeBubble(bubblePhrases[bubbleIdx], nextBubble);
+}
+
+setTimeout(() => typeBubble(bubblePhrases[0], nextBubble), 3500);
 
 // ===== TERMINAL =====
 const termOutput = document.getElementById('terminal-output');
@@ -1827,11 +2506,8 @@ termInput.addEventListener('keydown', e => {
   showAch('Hacker!', `Command '${cmd}' executed`);
 });
 
-// ===== GLITCH HERO TEXT =====
 document.querySelectorAll('.glitch-hover').forEach(el => {
-  el.addEventListener('mouseenter', () => {
-    showAch('GLITCH FOUND', 'Reality is just a render');
-  });
+  el.addEventListener('mouseenter', () => showAch('GLITCH FOUND', 'Reality is just a render'));
 });
 </script>
 </body>
