@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DEV.QUEST — The Portfolio</title>
+<title>Nayanika Madaan — Dev Portfolio</title>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Orbitron:wght@400;700;900&family=JetBrains+Mono:wght@300;400;700&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -20,6 +20,10 @@
   }
 
   * { margin:0; padding:0; box-sizing:border-box; }
+
+  html {
+    scroll-behavior: smooth;
+  }
 
   body {
     background: var(--dark);
@@ -197,7 +201,12 @@
     gap: 6px;
   }
 
-  .nav-btn {
+  .nav-btn,
+  .nav-btn:link,
+  .nav-btn:visited {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     background: transparent;
     border: 1px solid rgba(0,212,255,0.4);
     color: var(--neon-blue);
@@ -208,6 +217,7 @@
     transition: all 0.2s;
     text-transform: uppercase;
     letter-spacing: 1px;
+    text-decoration: none;
   }
 
   .nav-btn:hover {
@@ -1481,13 +1491,13 @@
 <nav id="hud">
   <div class="hud-brand">DEV.QUEST</div>
   <div class="hud-nav">
-    <button class="nav-btn" onclick="scrollTo('#hero')">Home</button>
-    <button class="nav-btn" onclick="scrollTo('#profile')">Profile</button>
-    <button class="nav-btn" onclick="scrollTo('#about')">About</button>
-    <button class="nav-btn" onclick="scrollTo('#skills')">Skills</button>
-    <button class="nav-btn" onclick="scrollTo('#projects')">Projects</button>
-    <button class="nav-btn" onclick="scrollTo('#terminal')">Terminal</button>
-    <button class="nav-btn" onclick="scrollTo('#contact')">Contact</button>
+    <a class="nav-btn" href="#hero">Home</a>
+    <a class="nav-btn" href="#profile">Profile</a>
+    <a class="nav-btn" href="#about">About</a>
+    <a class="nav-btn" href="#skills">Skills</a>
+    <a class="nav-btn" href="#projects">Projects</a>
+    <a class="nav-btn" href="#terminal">Terminal</a>
+    <a class="nav-btn" href="#contact">Contact</a>
   </div>
   <div class="hud-stats">
     <div class="stat">
@@ -1516,15 +1526,15 @@
     </div>
     <div class="float-card">
       <div class="float-tag">📱 MOBILE XP</div>
-      <div class="float-val">+5 YRS</div>
+      <div class="float-val">+1 YR</div>
     </div>
     <div class="float-card">
       <div class="float-tag">🌐 WEB XP</div>
-      <div class="float-val">+6 YRS</div>
+      <div class="float-val">+1 YR</div>
     </div>
     <div class="float-card">
       <div class="float-tag">🚀 SHIPPED</div>
-      <div class="float-val">20+ APPS</div>
+      <div class="float-val">10+ APPS</div>
     </div>
 
     <div class="hero-tag">// player one — full stack developer</div>
@@ -1535,7 +1545,7 @@
     </h1>
     <p class="hero-desc">
       Full-stack developer crafting pixel-perfect web &amp; mobile experiences.
-      From React to React Native, Next.js to Node — I ship products that users love.
+      From React to Svelte, Next.js to FastAPI — I ship products that users love.
     </p>
     <div class="hero-btns">
       <button class="btn-primary" onclick="scrollTo('#profile')">▶ MEET THE DEV</button>
@@ -1831,8 +1841,8 @@
         </div>
 
         <div class="profile-name">
-          YOUR<br>
-          <span class="highlight">NAME</span>
+          NAYANIKA<br>
+          <span class="highlight">MADAAN</span>
         </div>
 
         <div class="profile-role">
@@ -1842,18 +1852,18 @@
         </div>
 
         <p class="profile-bio">
-          I'm a <strong>full-stack developer</strong> who builds pixel-perfect digital experiences across web and mobile. Powered by React, driven by curiosity, and fueled by the obsession of shipping products that <strong>actually delight users</strong>.<br><br>
-          Based in India 🇮🇳 — crafting interfaces for the global web.
+          I'm a <strong>full-stack developer</strong> who builds pixel-perfect digital experiences across web and mobile. Powered by React &amp; FastAPI, driven by curiosity, and fueled by the obsession of shipping products that <strong>actually delight users</strong>.<br><br>
+          MCA graduate, Delhi University 🎓 · Based in India 🇮🇳 — crafting interfaces for the global web.
         </p>
 
         <div class="profile-stats-row">
           <div class="mini-stat">
-            <div class="mini-stat-num">6+</div>
+            <div class="mini-stat-num">1+</div>
             <div class="mini-stat-label">Years XP</div>
           </div>
           <div class="mini-stat">
-            <div class="mini-stat-num">20+</div>
-            <div class="mini-stat-label">Apps Shipped</div>
+            <div class="mini-stat-num">10+</div>
+            <div class="mini-stat-label">Projects Built</div>
           </div>
           <div class="mini-stat">
             <div class="mini-stat-num">2</div>
@@ -1865,15 +1875,15 @@
         <div class="spec-table">
           <div class="spec-row">
             <span class="spec-key">// class</span>
-            <span class="spec-val green">Full Stack Developer</span>
+            <span class="spec-val green">Full Stack Engineer</span>
           </div>
           <div class="spec-row">
             <span class="spec-key">// primary</span>
-            <span class="spec-val">React · Next.js · TypeScript</span>
+            <span class="spec-val">React · Next.js · TypeScript · Svelte</span>
           </div>
           <div class="spec-row">
             <span class="spec-key">// secondary</span>
-            <span class="spec-val">React Native · Expo · Node.js</span>
+            <span class="spec-val">React Native · Expo · FastAPI · Python</span>
           </div>
           <div class="spec-row">
             <span class="spec-key">// location</span>
@@ -1907,15 +1917,15 @@
     <div class="about-grid">
       <div class="about-text">
         <p>
-          I'm a <strong>full-stack developer</strong> who lives at the intersection of elegant design
+          I'm a <strong>full-stack engineer</strong> who lives at the intersection of elegant design
           and bulletproof engineering. I build products for both web and mobile — the whole stack, front to back.
         </p>
         <p>
-          My playground spans <strong>React, Next.js, React Native, Node.js, TypeScript</strong>,
+          My playground spans <strong>React, Next.js, React Native, FastAPI, Svelte, TypeScript</strong>,
           and everything in between. I've shipped apps seen by real users, solving real problems.
         </p>
         <p>
-          From interactive wildlife-education apps to digital archives, I bring creative visions to life
+          From interactive wildlife-education apps to multi-tenant fiduciary platforms, I bring creative visions to life
           with clean code and thoughtful UX.
         </p>
         <p style="color: var(--neon-green);">
@@ -1963,7 +1973,7 @@
       <div class="skill-card">
         <span class="skill-icon">⚛️</span>
         <div class="skill-name">React / Next.js</div>
-        <div class="skill-desc">Building blazing-fast web apps with SSR, SSG, app router, and modern patterns.</div>
+        <div class="skill-desc">Building blazing-fast web apps with SSR, SSG, app router, MUI theming and modern patterns.</div>
         <div class="skill-bar"><div class="skill-fill" style="background:linear-gradient(90deg,#00ff88,#00d4ff)" data-width="95"></div></div>
         <div class="skill-level">LEGENDARY — 95%</div>
         <div class="tags"><span class="tag">Next.js 14</span><span class="tag">App Router</span><span class="tag">RSC</span></div>
@@ -1972,7 +1982,7 @@
       <div class="skill-card">
         <span class="skill-icon">📱</span>
         <div class="skill-name">React Native</div>
-        <div class="skill-desc">Cross-platform mobile apps for iOS & Android with native performance and feel.</div>
+        <div class="skill-desc">Cross-platform apps with Expo AV, audio lifecycle management, custom navigation and native APIs.</div>
         <div class="skill-bar"><div class="skill-fill" style="background:linear-gradient(90deg,#00d4ff,#bf00ff)" data-width="90"></div></div>
         <div class="skill-level">EPIC — 90%</div>
         <div class="tags"><span class="tag">Expo</span><span class="tag">Navigation</span><span class="tag">Native APIs</span></div>
@@ -1990,7 +2000,7 @@
       <div class="skill-card">
         <span class="skill-icon">🌿</span>
         <div class="skill-name">Node.js / APIs</div>
-        <div class="skill-desc">RESTful and GraphQL APIs, serverless functions, and real-time features with WebSockets.</div>
+        <div class="skill-desc">RESTful APIs with FastAPI &amp; Express, Pydantic validation, real-time WebSockets and asyncpg.</div>
         <div class="skill-bar"><div class="skill-fill" style="background:linear-gradient(90deg,#ff006e,#ffcc00)" data-width="85"></div></div>
         <div class="skill-level">EPIC — 85%</div>
         <div class="tags"><span class="tag">Express</span><span class="tag">GraphQL</span><span class="tag">WebSocket</span></div>
@@ -1999,7 +2009,7 @@
       <div class="skill-card">
         <span class="skill-icon">🗄️</span>
         <div class="skill-name">Databases</div>
-        <div class="skill-desc">PostgreSQL, MongoDB, Firestore. Schema design, indexing, and query optimization.</div>
+        <div class="skill-desc">PostgreSQL with Row-Level Security &amp; RBAC, MongoDB, Firebase. Schema design &amp; query optimization.</div>
         <div class="skill-bar"><div class="skill-fill" style="background:linear-gradient(90deg,#ffcc00,#00ff88)" data-width="82"></div></div>
         <div class="skill-level">RARE — 82%</div>
         <div class="tags"><span class="tag">PostgreSQL</span><span class="tag">MongoDB</span><span class="tag">Firebase</span></div>
@@ -2008,7 +2018,7 @@
       <div class="skill-card">
         <span class="skill-icon">🎨</span>
         <div class="skill-name">UI / Animation</div>
-        <div class="skill-desc">Framer Motion, GSAP, CSS animations. Crafting delightful, interactive user experiences.</div>
+        <div class="skill-desc">Figma, Adobe Illustrator &amp; Photoshop, Tailwind, MUI. Crafting delightful user interfaces.</div>
         <div class="skill-bar"><div class="skill-fill" style="background:linear-gradient(90deg,#00ff88,#ff006e)" data-width="87"></div></div>
         <div class="skill-level">EPIC — 87%</div>
         <div class="tags"><span class="tag">Framer Motion</span><span class="tag">GSAP</span><span class="tag">Three.js</span></div>
@@ -2061,7 +2071,7 @@
           <div class="iframe-overlay"></div>
           <iframe
             class="project-preview"
-            src="https://next-wwf-1.vercel.app/"
+            src="https://web-scroller.vercel.app/"
             loading="lazy"
             title="Edu-Animate"
             style="width:200%;height:200%;transform:scale(0.5);transform-origin:top left;"
@@ -2079,7 +2089,35 @@
               <span class="stack-tag">Animation</span>
               <span class="stack-tag">Mobile-first</span>
             </div>
-            <a href="https://next-wwf-1.vercel.app/" target="_blank" class="project-link">↗ LAUNCH</a>
+            <a href="https://web-scroller.vercel.app/" target="_blank" class="project-link">↗ LAUNCH</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-preview-wrap">
+          <div class="iframe-overlay"></div>
+          <iframe
+            class="project-preview"
+            src="https://wwf2.vercel.app/"
+            loading="lazy"
+            title="WWF Wildlife App"
+            style="width:200%;height:200%;transform:scale(0.5);transform-origin:top left;"
+          ></iframe>
+        </div>
+        <div class="project-body">
+          <div class="project-label">🐾 CONSERVATION PLATFORM</div>
+          <div class="project-name">WWF Wildlife App</div>
+          <div class="project-desc">
+            A wildlife awareness and engagement platform built to showcase conservation stories, species data and immersive nature interactions.
+          </div>
+          <div class="project-footer">
+            <div class="project-stack">
+              <span class="stack-tag">Next.js</span>
+              <span class="stack-tag">Responsive</span>
+              <span class="stack-tag">Wildlife</span>
+            </div>
+            <a href="https://wwf2.vercel.app/" target="_blank" class="project-link">↗ LAUNCH</a>
           </div>
         </div>
       </div>
@@ -2121,11 +2159,11 @@
     </div>
     <div class="stats-grid">
       <div class="stat-card">
-        <div class="stat-number" data-target="20">0</div>
-        <div class="stat-label">Apps Shipped</div>
+        <div class="stat-number" data-target="10">0</div>
+        <div class="stat-label">Projects Built</div>
       </div>
       <div class="stat-card">
-        <div class="stat-number" data-target="6">0</div>
+        <div class="stat-number" data-target="1">0</div>
         <div class="stat-label">Years XP</div>
       </div>
       <div class="stat-card">
@@ -2157,8 +2195,8 @@
         <div class="t-line"><span class="t-comment">// Welcome to the interactive terminal. Type 'help' to see commands.</span></div>
         <div class="t-line t-prompt">dev@portfolio:~$ <span class="t-cmd">whoami</span></div>
         <div class="t-line t-output">Full Stack Developer → Web + Mobile</div>
-        <div class="t-line t-output"><span class="t-key">name:</span> <span class="t-val">"Your Dev"</span></div>
-        <div class="t-line t-output"><span class="t-key">stack:</span> <span class="t-val">["React", "Next.js", "React Native", "Node.js", "TypeScript"]</span></div>
+        <div class="t-line t-output"><span class="t-key">name:</span> <span class="t-val">"Nayanika Madaan"</span></div>
+        <div class="t-line t-output"><span class="t-key">stack:</span> <span class="t-val">["React", "Next.js", "FastAPI", "Svelte", "React Native", "TypeScript"]</span></div>
         <div class="t-line t-output"><span class="t-key">status:</span> <span style="color:#00ff88">"available_for_hire"</span></div>
         <div class="t-line">&nbsp;</div>
       </div>
@@ -2180,9 +2218,9 @@
           wildly creative — I'm ready to build it. Let's create something extraordinary.
         </p>
         <div class="contact-links">
-          <a href="mailto:hello@yourdev.com" class="contact-link">📧 EMAIL</a>
-          <a href="https://github.com" target="_blank" class="contact-link">🐙 GITHUB</a>
-          <a href="https://linkedin.com" target="_blank" class="contact-link">💼 LINKEDIN</a>
+          <a href="mailto:nayanika.mca22.du@gmail.com" class="contact-link">📧 EMAIL</a>
+          <a href="https://github.com/nayana2627" target="_blank" class="contact-link">🐙 GITHUB</a>
+          <a href="https://linkedin.com/in/nayanika-madaan-72b998224" target="_blank" class="contact-link">💼 LINKEDIN</a>
           <a href="https://twitter.com" target="_blank" class="contact-link">🐦 TWITTER</a>
         </div>
       </div>
@@ -2192,8 +2230,8 @@
 </main>
 
 <footer>
-  <p>CRAFTED WITH <span>♥</span> &amp; EXCESSIVE AMOUNTS OF COFFEE — DEV.QUEST © 2025</p>
-  <p style="margin-top:8px;">BUILT WITH: React · Next.js · React Native · TypeScript · Node.js</p>
+  <p>CRAFTED WITH <span>♥</span> &amp; EXCESSIVE AMOUNTS OF COFFEE — NAYANIKA MADAAN © 2025</p>
+  <p style="margin-top:8px;">BUILT WITH: React · Next.js · FastAPI · React Native · TypeScript · Svelte</p>
 </footer>
 
 <script>
@@ -2390,7 +2428,7 @@ const bubblePhrases = [
   'GIRL WHO CODES ⚡',
   'npm run magic ✨',
   'BUGS? I EAT THOSE.',
-  'FULL STACK QUEEN 👑',
+  'MCA GRAD · DEV 👑',
   'AVAILABLE 4 HIRE ♡',
   'SHIPPING GREATNESS',
 ];
@@ -2428,7 +2466,7 @@ const commands = {
 <span class="t-key">hire</span>        → Why hire me?
 <span class="t-key">clear</span>       → Clear terminal`,
 
-  whoami: () => `<span class="t-key">name:</span>      <span class="t-val">"Full Stack Developer"</span>
+  whoami: () => `<span class="t-key">name:</span>      <span class="t-val">"Full Stack Engineer @ Slashash Tech"</span>
 <span class="t-key">focus:</span>     <span class="t-val">["Web", "Mobile", "UI/UX"]</span>
 <span class="t-key">location:</span>  <span class="t-val">"India 🇮🇳"</span>
 <span class="t-key">status:</span>    <span style="color:#00ff88">"available_for_hire ✓"</span>`,
@@ -2444,26 +2482,27 @@ const commands = {
   projects: () => `<span class="t-comment">// Deployed missions:</span>
 <span class="t-key">[1]</span> <span class="t-val">Nilgiriscapes</span> — Digital Archive → newreposcapes.vercel.app
 <span class="t-key">[2]</span> <span class="t-val">Edu-Animate</span>    — Wildlife Education → next-wwf-1.vercel.app
-<span class="t-key">[3]</span> <span class="t-val">Mobile Apps</span>    — React Native cross-platform`,
+<span class="t-key">[3]</span> <span class="t-val">Audio Storytelling App</span> — React Native + Expo AV
+<span class="t-key">[4]</span> <span class="t-val">WWF Wildlife App</span> — Conservation Platform → wwf2.vercel.app`,
 
   contact: () => `<span class="t-comment">// Opening communication channels...</span>
-<span class="t-key">email:</span>    <span class="t-val">hello@yourdev.com</span>
-<span class="t-key">github:</span>   <span class="t-val">github.com/yourdev</span>
-<span class="t-key">linkedin:</span> <span class="t-val">linkedin.com/in/yourdev</span>`,
+<span class="t-key">email:</span>    <span class="t-val">nayanika.mca22.du@gmail.com</span>
+<span class="t-key">github:</span>   <span class="t-val">github.com/nayana2627</span>
+<span class="t-key">linkedin:</span> <span class="t-val">linkedin.com/in/nayanika-madaan-72b998224</span>`,
 
   stack: () => `<span class="t-comment">// Current tech stack:</span>
 <span class="t-key">Frontend:</span>  React, Next.js 14, TypeScript, Tailwind
 <span class="t-key">Mobile:</span>    React Native, Expo, Navigation
-<span class="t-key">Backend:</span>   Node.js, Express, GraphQL, tRPC
+<span class="t-key">Backend:</span>   FastAPI, Node.js, Express, GraphQL
 <span class="t-key">Database:</span>  PostgreSQL, MongoDB, Firebase
-<span class="t-key">DevOps:</span>    Vercel, AWS, Docker, CI/CD`,
+<span class="t-key">DevOps:</span>    AWS, GCP Vertex AI, Docker, CI/CD, CapRover`,
 
   hire: () => `<span class="t-comment">// Evaluating candidate...</span>
 <span style="color:#00ff88">✓</span> Ships production-ready code
-<span style="color:#00ff88">✓</span> Full-stack: web + mobile
+<span style="color:#00ff88">✓</span> Full-stack: web + mobile + AI
 <span style="color:#00ff88">✓</span> Obsessed with UX quality
-<span style="color:#00ff88">✓</span> 6+ years experience
-<span style="color:#00ff88">✓</span> Fast learner, team player
+<span style="color:#00ff88">✓</span> MCA graduate, Delhi University
+<span style="color:#00ff88">✓</span> Fast learner, strong team collaborator
 <span class="t-val">→ VERDICT: HIRE IMMEDIATELY</span>`,
 
   clear: () => '__clear__',
